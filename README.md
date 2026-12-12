@@ -42,3 +42,7 @@ C:\Windows\System32\regsvr32.exe /u "C:\path\to\iihpiflr.dll"
 ```
 
 Restart Explorer afterward.
+
+## Licencing
+
+iihpiflr is licensed under the MIT license. Full licence details are available in LICENCE.md
