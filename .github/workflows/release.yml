@@ -32,8 +32,14 @@ jobs:
           $safe = $env:TAG -replace '[\\/:*?"<>|]', '-'
           $dll = "src\bin\x64\Release\iihpiflr.dll"
           if (-not (Test-Path $dll)) { throw "Build did not produce $dll" }
-          $zip = "iihpiflr-$safe.zip"
-          Compress-Archive -Path $dll -DestinationPath $zip
+          if (-not (Test-Path README.md)) { throw "README.md was not found" }
+          $stage = Join-Path $env:RUNNER_TEMP "release"
+          New-Item -ItemType Directory -Path $stage | Out-Null
+          Copy-Item $dll, README.md -Destination $stage
+          $zip = Join-Path $env:GITHUB_WORKSPACE "iihpiflr-$safe.zip"
+          Push-Location $stage
+          try { Compress-Archive -Path iihpiflr.dll, README.md -DestinationPath $zip }
+          finally { Pop-Location }
           "ZIP_NAME=$zip" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Attach to release
