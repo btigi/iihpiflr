@@ -43,6 +43,10 @@ C:\Windows\System32\regsvr32.exe /u "C:\path\to\iihpiflr.dll"
 
 Restart Explorer afterward.
 
+## Notes
+
+The repository also contains `ta-text-preview.reg` and `ta-text-preview-undo.reg`. The registration file can be used to register text based Total Annhilation formats (FBI, GUI, OTA, TDF) with Windows, so the Windows Explorer preview area shows the contents. The unregistration file can be used to undo this process.
+
 ## Licencing
 
 iihpiflr is licensed under the MIT license. Full licence details are available in LICENCE.md
